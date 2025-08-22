@@ -1,28 +1,70 @@
-<!-- 1. Load the tiny ScrollReveal library (9 kB) -->
-<script src="https://unpkg.com/scrollreveal"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ScrollReveal Demo</title>
 
-<!-- 2. Configure the effect once -->
-<script>
-  ScrollReveal().reveal('.reveal', {     // ← target elements with this class
-    distance: '40px',                    // slide-in offset
-    duration: 700,                       // animation time (ms)
-    easing: 'ease-in-out',
-    origin: 'bottom',                    // slide up; try 'left', 'right', 'top'
-    interval: 100                        // staggers multiple items
-  });
-</script>
+  <!-- Google font just for nicer look (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
-<!-- 3. Optional base style (keeps items invisible before reveal) -->
-<style>
-.reveal{opacity:0;}
-</style>
+  <style>
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,sans-serif;
+      background:#f7f9fc;
+      color:#0f172a;
+      line-height:1.6;
+    }
+    header{
+      background:#2563eb;
+      color:#fff;
+      padding:60px 24px;
+      text-align:center;
+    }
+    section{
+      padding:80px 24px;
+      max-width:720px;
+      margin:auto;
+    }
+    h2{margin-top:0}
+    /* keep reveal items invisible until ScrollReveal flips them */
+    .reveal{opacity:0;}
+  </style>
+</head>
+<body>
 
-<!-- 4. Use the class on any element you want to animate -->
-<section class="reveal">
-  <h1>Welcome to Pharmaverse</h1>
-  <p>This section fades and slides into view as you scroll.</p>
-</section>
+  <header>
+    <h1 class="reveal">Pharmaverse Scroll Reveal</h1>
+    <p class="reveal">Scroll down to see each section animate in.</p>
+  </header>
 
-<div class="reveal">
-  <img src="notes-cover.jpg" alt="Notes cover" width="320">
-</div>
+  <section class="reveal">
+    <h2>Section 1</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec quis arcu euismod, consequat ante at, commodo augue.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Section 2</h2>
+    <p>Integer porta dui sit amet mi consequat, vel dictum odio laoreet. Aenean blandit diam ut tortor bibendum dignissim.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Section 3</h2>
+    <p>Morbi scelerisque turpis eget lectus auctor, eget rhoncus leo interdum. Sed sed elementum urna.</p>
+  </section>
+
+  <!-- ScrollReveal library -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <!-- One-time configuration -->
+  <script>
+    ScrollReveal().reveal('.reveal',{
+      distance:'40px',
+      duration:700,
+      easing:'ease-in-out',
+      origin:'bottom',
+      interval:120      // stagger effect on headers, paragraphs
+    });
+  </script>
+</body>
+</html>
