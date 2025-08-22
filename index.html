@@ -1,0 +1,28 @@
+<!-- 1. Load the tiny ScrollReveal library (9 kB) -->
+<script src="https://unpkg.com/scrollreveal"></script>
+
+<!-- 2. Configure the effect once -->
+<script>
+  ScrollReveal().reveal('.reveal', {     // ← target elements with this class
+    distance: '40px',                    // slide-in offset
+    duration: 700,                       // animation time (ms)
+    easing: 'ease-in-out',
+    origin: 'bottom',                    // slide up; try 'left', 'right', 'top'
+    interval: 100                        // staggers multiple items
+  });
+</script>
+
+<!-- 3. Optional base style (keeps items invisible before reveal) -->
+<style>
+.reveal{opacity:0;}
+</style>
+
+<!-- 4. Use the class on any element you want to animate -->
+<section class="reveal">
+  <h1>Welcome to Pharmaverse</h1>
+  <p>This section fades and slides into view as you scroll.</p>
+</section>
+
+<div class="reveal">
+  <img src="notes-cover.jpg" alt="Notes cover" width="320">
+</div>
